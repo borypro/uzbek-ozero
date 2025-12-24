@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Восточный уют у озера - Узбекская кухня</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <h2>🌊 Восточный уют у озера</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+            <li class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Узбекская кухня у озера</h1>
+        <p>Плов, манты и шашлык в восточной атмосфере с видом на воду</p>
+        <button class="cta-btn" onclick="scrollToSection('menu')">Заказать еду</button>
+    </div>
+</section>
+
+<section id="menu" class="menu-section">
+    <h2 class="section-title">Наше меню</h2>
+    <div class="menu-grid" id="menu-grid">
+        <!-- Меню будет загружено JS -->
+    </div>
+</section>
+
+<section id="gallery" class="gallery">
+    <h2 class="section-title">Атмосфера</h2>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1579586140626-717340640187?w=400" alt="Узбекский плов" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1621996346565-e3adc590e5f7?w=400" alt="Манты" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1612366454071-72e8e25024de?w=400" alt="Интерьер" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1603048297194-9ce268efe1e8?w=400" alt="Озеро" loading="lazy">
+    </div>
+</section>
+
+<section id="contacts" class="contacts">
+    <h2 class="section-title">Контакты</h2>
+    <div class="contact-info">
+        <div class="contact-item">
+            <h3>📍 Адрес</h3>
+            <p>Челябинск, у озера Шершни</p>
+        </div>
+        <div class="contact-item">
+            <h3>📱 Telegram</h3>
+            <p>@uzbek_ozero</p>
+        </div>
+        <div class="contact-item">
+            <h3>📞 Телефон</h3>
+            <p>+7 (900) 123-45-67</p>
+        </div>
+    </div>
+</section>
+
+<!-- Корзина -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🛒 Корзина</h3>
+            <span class="close" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            <h4>Итого: <span id="cart-total">0</span> ₽</h4>
+            <button class="order-btn" onclick="placeOrder()">Оформить заказ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно блюда -->
+<div id="dish-modal" class="modal">
+    <div class="modal-content large">
+        <div class="modal-header">
+            <h3 id="dish-title"></h3>
+            <span class="close" onclick="closeDishModal()">&times;</span>
+        </div>
+        <div class="dish-details">
+            <img id="dish-image" src="" alt="">
+            <div class="dish-info">
+                <p id="dish-description"></p>
+                <div class="price-section">
+                    <span id="dish-price" class="price"></span>
+                    <div class="quantity">
+                        <button onclick="changeQuantity(-1)">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="10">
+                        <button onclick="changeQuantity(1)">+</button>
+                    </div>
+                    <button id="add-to-cart-btn" class="add-to-cart">Добавить в корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
